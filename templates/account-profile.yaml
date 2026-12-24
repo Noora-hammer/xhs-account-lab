@@ -1,0 +1,19 @@
+account:
+  name: ""
+  one_liner: ""
+  description: ""
+  bio: ""
+  audience: []
+  pillars: []
+  tone: []
+  voice_reference: "profiles/<person>/author-voice.md"
+  differentiation: ""
+  boundaries: []
+  keywords: []
+  competitor_accounts: []
+  links: []
+  history_notes: []
+  baseline: {}
+  goals: []
+  content_language: "zh-CN"
+  platform: "xiaohongshu"

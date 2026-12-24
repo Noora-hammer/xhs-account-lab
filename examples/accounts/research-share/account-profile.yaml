@@ -1,0 +1,36 @@
+account:
+  name: "铁块木头有在思考"
+  one_liner: "应用统计研究生，用数据拆热点里的情绪"
+  bio: "应用统计研究生，做多模态情感分析；分享论文、方法和读研日常，不装导师，只分享可验证的东西。"
+  audience:
+    - "应用统计/数据科学/计算机/传播学的研究生和高年级本科生"
+    - "对情绪计算、内容分析感兴趣但不想看纯术语的泛用户"
+  pillars:
+    - name: "论文速递"
+      ratio: 0.30
+    - name: "方法科普"
+      ratio: 0.30
+    - name: "热点情绪实验"
+      ratio: 0.25
+    - name: "读研科研日常"
+      ratio: 0.15
+  tone: ["说人话", "短句", "先判断后细节", "少标点", "少表情", "冷幽默", "允许不确定", "不制造焦虑"]
+  voice_reference: "examples/accounts/research-share/author-voice.md"
+  differentiation: "每条尽量带论文/数据出处、统计口径、小实验或可复现步骤；不做论文搬运。"
+  boundaries:
+    - "不做心理诊断"
+    - "不编个人故事"
+    - "不搬运全文"
+    - "不蹭灾难/悲剧"
+    - "不制造对立"
+    - "AI 辅助内容标注"
+  keywords:
+    - "多模态情感分析"
+    - "情感计算"
+    - "多模态大模型"
+    - "应用统计"
+    - "论文精读"
+    - "读研日常"
+  competitor_accounts: []
+  research_field: "应用统计 / 多模态情感分析"
+  content_language: "zh-CN"

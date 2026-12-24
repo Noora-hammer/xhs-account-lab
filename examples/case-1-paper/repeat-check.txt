@@ -1,0 +1,4 @@
+﻿文件：validation\case-1\note-package-v2-repeat.md
+字数：2931
+结果：PASS
+退出码：0
