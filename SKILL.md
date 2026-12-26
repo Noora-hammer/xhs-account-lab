@@ -1,10 +1,10 @@
 ---
 name: xhs-account-lab
-description: 面向任何方向的小红书账号运营通用 Skill：输入账号描述、账号和个人语气，输出账号运行方案；按指令做简洁热点/竞品分析、帖子方案，并在作者确认后手动或以每帖明确“自动发布”指令发布。支持从本地 WeFlow 导入个人语言习惯。适用于研究方向分享、健身、生活方式、知识科普等各类账号。
+description: 面向任何方向的小红书账号运营通用 Skill：输入账号描述、账号和个人语气，输出账号运行方案；按指令做简洁热点/竞品分析、帖子方案，并在作者确认后手动或以每帖明确“自动发布”指令发布。支持由使用者提供文本总结语气，或根据账号描述从 3 个语气候选中选择。适用于研究方向分享、健身、生活方式、知识科普等各类账号。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   language: "zh-CN"
-  author: "卞明慧"
+  author: "锤子女士"
   scope: "generic xiaohongshu account operations"
 ---
 
@@ -19,7 +19,7 @@ metadata:
 3. **帖子方案**：按“发帖”指令产出标题、正文、封面/配图分镜、正文标签、平台话题、来源与 AI 声明。
 4. **发布**：默认手动；只有使用者对**当前这一篇**明确说“自动发布”，才用已登录的 Chrome 操作。
 5. **复盘**：只记录真实数据；有 24h/72h 数据就写，没有就留空。
-6. **个人语气**：从本地 WeFlow 只提取作者本人发送的文字，生成长期复用的个人语气 profile。
+6. **个人语气**：由使用者给一段本人文字总结，或根据账号描述从 3 个语气候选中选择；生成长期复用的个人语气 profile。
 
 它面向**任何方向**的账号，不假设“科研”“论文”“情绪”是默认场景。科研分享只是其中一个示例。
 
@@ -46,7 +46,7 @@ metadata:
 |---|---|
 | 账号描述 | 一句话，如“应用统计研究生分享”“健身达人”；这是账号定位的起点 |
 | 给定账号 | 账号名/昵称；可带主页链接、已发笔记链接；没有也不阻塞 |
-| 个人语气 | `profiles/<person>/author-voice.md`；可由 WeFlow 导入一次后长期复用 |
+| 语气获取 | 二选一：使用者给定一段本人文字总结；或根据账号描述生成 3 个语气候选供选择。生成 `profiles/<person>/author-voice.md`；不读取外部私密记录 |
 | 平台 | 本版本只支持小红书 |
 
 ### 可选
@@ -58,14 +58,14 @@ metadata:
 ### 缺省规则
 
 - 没有账号历史：明确写“冷启动假设”，按新账号给建议；不要假装有历史基线。
-- 没有语气 profile：先询问是否导入 WeFlow；若作者选择跳过，用中性语气并标注“未使用个人语气”。
+- 没有语气 profile：按 `references/voice-setup.md` 请作者选择：给一段文本总结，或从 3 个语气候选中选 1 个；不读取外部私密记录；不编造。
 - 没有账号链接：不阻塞；先给账号方案，后续可补。
 
 ## 4. 模式与指令
 
 | 模式/指令 | 作用 | 是否停 |
 |---|---|---|
-| `voice-import` | 从 WeFlow 导出本人文字，生成个人语气 profile | 独立完成；不自动发布 |
+| `voice-setup` | 二选一获取语气：使用者给定文本总结 / 账号描述→3 个候选选择；生成 profile | 独立完成；不自动发布 |
 | `account-plan` | 输入账号描述 + 账号 + 语气，输出账号运行方案 | **停①：等“确认账号方案”** |
 | `analysis` | 输出简洁热点分析 + 竞品分析 | 不单独要求确认；等下一步指令 |
 | `analysis` + “分析并出帖” | 一次输出热点/竞品分析 + 帖子方案 | 停在“帖子内容确认” |
@@ -85,7 +85,7 @@ metadata:
 ### 步骤 0：识别输入与语气
 
 1. 解析账号描述、账号名、可选链接/历史；读取 `profiles/<person>/author-voice.md`（若存在）。
-2. 若没有语气 profile，按 `references/voice-import.md` 询问是否导入；不要编造作者经历。
+2. 若没有语气 profile，按 `references/voice-setup.md` 用方式 A（给定文本）或方式 B（3 个候选）获取；不要编造作者经历。
 3. 只使用作者明确提供的账号数据和语气；不要硬编码“铁块木头”或其他账号。
 
 ### 步骤 1：账号运行方案（`account-plan`）
@@ -144,7 +144,7 @@ metadata:
 | 热点 | `web_search` | 任何方向；不限于论文 |
 | 小红书竞品 | 用户 Chrome 登录态 / `scripts/cdp_xhs.py` / `scripts/collect_xhs.py` | 低频小样本；公开字段；不绕过限制 |
 | 分析归一化 | `scripts/import_notes.py`、`scripts/analyze_notes.py` | 没有互动数据就只做文本分析 |
-| 作者语气导入 | `scripts/import_voice_profile.py` + `references/voice-import.md` | 只取本人发送文字；原始数据本地删除 |
+| 个人语气获取 | `references/voice-setup.md` + `templates/tone-options.md` | 使用者给文本总结，或根据账号描述给 3 个候选；不读取外部私密记录 |
 | 输出检查 | `scripts/check_output.py` | 字段/来源/平台话题/语气自检 |
 | 数据复盘 | `scripts/collect_metrics.py` | 只读创作者中心 |
 
@@ -176,7 +176,7 @@ metadata:
 ## 9. 风险边界
 
 - **平台**：遵守小红书规则；不绕过验证码/登录限制；自动发布失败就停。
-- **隐私**：WeFlow 原始聊天、Token、截图只留本地；Skill 包/报告/公开帖只放规则。
+- **隐私**：用户提供的样本文本只用于当次总结；原始文本不写进 profile/Skill/报告/公开帖；不读取外部私密记录。
 - **AI**：按平台要求标注 AI 合成内容；作者核对事实与个人观点。
 - **身份**：不编造作者经历、身份、机构、数据。
 - **数据**：竞品指标是公开数据或作者后台数据；不伪造。
@@ -187,15 +187,14 @@ metadata:
 - `references/staged-workflow.md`：指令/状态/停点的完整规则
 - `references/account-plan.md`：账号运行方案方法与结构
 - `references/analysis-brief.md`：简洁热点/竞品分析口径
-- `references/voice-import.md`：WeFlow 导入个人语气步骤
+- `references/voice-setup.md`：个人语气获取（给定文本总结 / 账号描述→3 个候选）
 - `references/auto-publish.md`：手动/自动发布授权与失败处理
 - `references/note-craft.md`：通用笔记写法
 - `references/competitor-research.md`：竞品字段与统计
 - `references/experiment-and-review.md`：内容实验/复盘
 - `references/compliance.md`：边界与合规
 - `references/prompts.md`：分阶段提示词
-- `references/voice-import.md` 对应的 `scripts/import_voice_profile.py`
-- `templates/`：账号方案、分析简报、帖子方案、发布决定、语气画像、实验卡、检查清单
+- `templates/`：账号方案、分析简报、帖子方案、发布决定、语气画像、语气候选、实验卡、检查清单
 - `examples/accounts/research-share/`：科研分享账号示例（账号档案 + 语气 + 说明）
 - `examples/accounts/fitness-demo/`：非科研方向的合成冒烟示例（“健身达人”，无真实数据）
 - `examples/case-*`：历史测试样例

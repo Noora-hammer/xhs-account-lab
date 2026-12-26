@@ -56,8 +56,8 @@
 若自动：仅当作者对当前这篇明确说“自动发布”时，按 references/auto-publish.md 用已登录 Chrome 发布；失败停止。
 ```
 
-## 6. 个人语气导入
+## 6. 个人语气获取
 
 ```text
-请按 references/voice-import.md 从 WeFlow 导出作者本人发送的文字，生成/更新 profiles/<person>/author-voice.md。只保留本人文字；不导出对方消息；不把聊天原文、人名、关系写进 Skill 或公开内容。
+请按 references/voice-setup.md 获取作者语气。方式 A：使用者给一段自己写的文字，总结成 profiles/<person>/author-voice.md；方式 B：根据账号描述给 3 个不同方向的语气候选，请使用者选 1 个。不要读取/导入外部私密记录；原始文本只用于当次总结。
 ```

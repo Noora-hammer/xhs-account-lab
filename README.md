@@ -2,6 +2,8 @@
 
 这是锤子女士的大作业，后面心情好了可能会认真搞一搞吧，目前就这样嘻嘻
 
+作者：锤子女士
+
 面向**任何方向**的小红书账号运营通用 Skill。输入账号描述、账号名和个人语气，先给账号运行方案；确认后按指令做简洁热点/竞品分析、帖子方案，最后在作者确认后手动发布或对某一篇明确授权自动发布。
 
 科研分享只是示例，不是默认场景；健身、生活方式、知识科普、职场、母婴等方向都走同一套流程。
@@ -15,13 +17,15 @@
 
 确保 `SKILL.md` 在文件夹根目录。刷新后用 skill 工具加载 `xhs-account-lab`。
 
+WorkBuddy 使用本地技能上传，见 [WORKBUDDY.md](WORKBUDDY.md)；仓库的 `dist/xhs-account-lab-workbuddy.zip` 是扁平包，`SKILL.md` 在根目录。
+
 ## 最小输入
 
 ```text
 加载 Skill xhs-account-lab，新建账号。
 账号描述：健身达人
 账号：某健身账号
-个人语气：profiles/铁块木头/author-voice.md
+个人语气：profiles/锤子女士/author-voice.md
 （没有历史数据）
 ```
 
@@ -40,7 +44,7 @@
 ```text
 加载 Skill xhs-account-lab，模式 account-plan，
 账号描述：应用统计研究生分享；账号：铁块木头有在思考；
-个人语气：profiles/铁块木头/author-voice.md。
+个人语气：profiles/锤子女士/author-voice.md。
 ```
 
 ```text
@@ -56,26 +60,39 @@
 ```
 
 ```text
-加载 Skill xhs-account-lab，模式 voice-import，
-输入为 data/voice/YYYY-MM-DD/raw/ 下本人授权的 WeFlow 导出，
-时间范围 2025-12-23 至 2026-12-23，抽样 600 条，
-输出 profile 到 profiles/<person>/author-voice.md。
+加载 Skill xhs-account-lab，模式 voice-setup。
+方式 A：下面是我自己写的文字，请总结成语气 profile：
+（粘贴 1–3 段自己写的文字）
+```
+
+```text
+加载 Skill xhs-account-lab，模式 voice-setup。
+方式 B：根据账号描述“健身达人”，给我 3 个不同方向的语气描述，我选 1 个。
 ```
 
 ## 个人语气
 
-- 语气属于作者本人，不绑定单个账号；导入一次后长期复用。
-- 从 WeFlow 只取作者本人发送的文字（`isSend=1`、`localType=1`）；原始聊天、Token、截图只留本地。
-- 规则写进 `profiles/<person>/author-voice.md`；Skill 包、报告、公开帖不放聊天原文。
-- 没有语气 profile 时，先问是否导入；不导入就用中性语气并标注。
+个人语气有两种获取方式，**只使用作者主动提供的文字或选择，不读取外部私密记录**：
+
+- **方式 A：使用者给定一些文本** → 总结成语气 profile。
+- **方式 B：根据账号描述给 3 个语气候选** → 使用者选 1 个，再展开成 profile。
+
+规则写进 `profiles/<person>/author-voice.md`；原始文本只用于当次总结，不写进 profile、Skill、报告或公开帖。语气属于作者本人，可跨账号/跨方向复用；没有 profile 时，先走 `voice-setup`，不编造作者经历。
+
+完整规则见 [references/voice-setup.md](references/voice-setup.md)。
+
+## 版本记录
+
+见 [CHANGELOG.md](CHANGELOG.md) 和 GitHub Releases。版本号只用于仓库维护，不写入报告。
 
 ## 目录
 
 - `SKILL.md`：主说明。
-- `references/`：分阶段流程、账号方案、分析简报、通用写法、竞品、实验、合规、提示词、WeFlow 语气导入、自动发布。
-- `templates/`：账号方案、分析简报、帖子方案、发布决定、账号档案、语气画像、实验卡、复盘表、检查清单、schema。
-- `scripts/`：arXiv（可选，科研方向用）、公开采集、CDP、导入/分析、输出检查、只读指标、WeFlow 语气导入。
+- `references/`：分阶段流程、账号方案、分析简报、通用写法、竞品、实验、合规、提示词、个人语气获取、自动发布。
+- `templates/`：账号方案、分析简报、帖子方案、发布决定、账号档案、语气画像、语气候选、实验卡、复盘表、检查清单、schema。
+- `scripts/`：arXiv（可选，科研方向用）、公开采集、CDP、导入/分析、输出检查、只读指标。
 - `examples/`：科研分享账号示例、健身方向的合成冒烟示例，以及历史 3 组测试样例（定向科研示例，不是通用版默认规则）。
+- `dist/`（GitHub 仓库中）：WorkBuddy 用扁平 ZIP。
 
 ## 脚本
 
@@ -88,7 +105,6 @@
 | `scripts/analyze_notes.py` | 竞品描述性统计 |
 | `scripts/check_output.py` | 检查帖子包字段、平台话题、语气自检 |
 | `scripts/collect_metrics.py` | 只读创作者中心指标 |
-| `scripts/import_voice_profile.py` | 从 WeFlow 消息导出只取本人文字 |
 
 ## 限制
 

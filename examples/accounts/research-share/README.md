@@ -6,13 +6,13 @@
 
 - 账号描述：应用统计研究生，用数据拆热点里的情绪
 - 账号：铁块木头有在思考
-- 个人语气：`author-voice.md`（从 WeFlow 导入的本人文字，只保留规则）
+- 个人语气：`author-voice.md`（示例语气规则；语气来源为文本总结/候选选择）
 - 平台：小红书
 
 ## 账号档案与语气
 
 - `account-profile.yaml`：示例账号定位、支柱、语气、边界
-- `author-voice.md`：个人语气规则（无聊天原文）
+- `author-voice.md`：个人语气规则（无原始文本）
 - `references/`：科研分享方向的历史参考（账号定位、热点雷达、写法、竞品、合规、提示词），只在这个方向使用
 - `templates/hot-topic-card.md`：科研热点卡示例
 
